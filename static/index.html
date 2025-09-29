@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Healthcare Chatbot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+   body { 
+  font-family: 'Inter', sans-serif; 
+  max-width: 760px; 
+  margin: 40px auto; 
+  background: #f9fbfc; 
+  color: #222; 
+}
+
+h1 {
+  text-align: center;
+  font-weight: 600;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+h1 i { color: #ef4444; }
+
+#chat { 
+  border: 1px solid #e0e0e0; 
+  border-radius: 12px; 
+  padding: 16px; 
+  height: 420px; 
+  overflow-y: auto; 
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.msg { 
+  margin: 12px 0; 
+  padding: 12px 16px; 
+  border-radius: 14px; 
+  max-width: 80%;
+  line-height: 1.6;
+  font-size: 15px;
+  animation: fadeIn 0.4s ease;
+  white-space: pre-line; /* keeps line breaks */
+}
+
+.user { 
+  background: #2563eb; 
+  color: #fff; 
+  margin-left: auto; 
+  text-align: right; 
+  border-bottom-right-radius: 4px;
+}
+
+.bot  { 
+  background: #f9fafb; 
+  color: #111; 
+  margin-right: auto; 
+  text-align: left; 
+  border-bottom-left-radius: 4px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Bot message readability improvements */
+.bot p {
+  margin: 8px 0;
+}
+
+.bot ul, .bot ol {
+  margin: 8px 0 8px 20px;
+  padding: 0;
+}
+
+.bot li {
+  margin-bottom: 4px;
+}
+
+#controls { 
+  margin-top: 16px; 
+  display:flex; 
+  gap:10px; 
+}
+
+input[type="text"] { 
+  flex:1; 
+  padding: 12px; 
+  border: 1px solid #d1d5db; 
+  border-radius: 8px; 
+  font-size: 15px;
+  transition: border 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+button { 
+  padding: 0 20px; 
+  background: #2563eb; 
+  border: none; 
+  color: white; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover { 
+  background: #1d4ed8; 
+  transform: translateY(-2px); 
+}
+button:active { transform: translateY(0); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#mic {
+ background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;       /* Slightly larger for better visibility */
+  height: 50px;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;           /* Flexbox to center icon */
+  align-items: center;     /* Vertically center */
+  justify-content: center; /* Horizontally center */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#mic:hover { background: #dc2626; transform: scale(1.1); }
+
+#mic.recording {
+  background: #22c55e;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(34,197,94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94, 0); }
+}
+
+/* Introductory message style */
+.intro {
+  background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+  border: 1px solid #bae6fd;
+  color: #0f172a;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 12px auto;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  animation: fadeIn 1s ease;
+}
+
+.intro strong {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.intro em {
+  color: #ef4444;
+  font-style: normal;
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+
+/* Scrollbar styling */
+#chat::-webkit-scrollbar { width: 8px; }
+#chat::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+#chat::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+  </style>
+</head>
+<body>
+  <h1>Mr First Aid!!!</h1>
+  <!-- <div id="chat"></div> -->
+
+  <div id="chat">
+    <div class="msg bot intro">
+      👋 Welcome! <br><br>
+      <strong>How to use:</strong><br>
+      Send symptoms separated by commas, e.g.<br>
+      <em>"fever, cough"</em><br><br>
+      Or type a sentence like:<br>
+      <em>"I have fever and cough for 3 days."</em>
+    </div>
+  </div>
+
+  <div id="controls">
+    <input id="message" type="text" placeholder="Describe your symptoms...">
+    <button id="mic"><i class="fa-solid fa-microphone"></i></button>
+    <button id="send">Send</button>
+  </div>
+  <!-- <div id="controls">
+  <input id="message" type="text" placeholder="💬 Describe your symptoms...">
+  <button id="mic"><i class="fa-solid fa-microphone"></i></button>
+  <button id="send"><i class="fa-solid fa-paper-plane"></i> Send</button>
+</div> -->
+
+
+  <script>
+    const chat = document.getElementById('chat');
+    const messageInput = document.getElementById('message');
+    const sendBtn = document.getElementById('send');
+
+    function append(text, who='bot'){
+      const d = document.createElement('div');
+      d.className = 'msg ' + (who === 'user' ? 'user' : 'bot');
+      d.textContent = (who === 'user' ? 'You: ' : 'Bot: ') + text;
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function sendMessage(){
+      const text = messageInput.value.trim();
+      if(!text) return;
+      append(text, 'user');
+      messageInput.value = '';
+
+      try{
+        const resp = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({message: text})
+        });
+
+        const data = await resp.json();
+        if(data.error) append('Error: ' + data.error);
+        else append(data.reply || '(no reply)');
+      }catch(err){
+        append('Network or server error: ' + err.message);
+      }
+    }
+
+    sendBtn.onclick = sendMessage;
+    messageInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendMessage(); });
+
+    const micBtn = document.getElementById('mic');
+let recognition;
+
+// Check if SpeechRecognition is supported
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.lang = 'en-US'; // You can change to "hi-IN" for Hindi, etc.
+
+  micBtn.onclick = () => {
+    if (micBtn.classList.contains("recording")) {
+      recognition.stop();
+      micBtn.classList.remove("recording");
+    } else {
+      recognition.start();
+      micBtn.classList.add("recording");
+    }
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    messageInput.value = transcript.trim();
+  };
+
+  recognition.onend = () => {
+    micBtn.classList.remove("recording");
+  };
+
+} else {
+  micBtn.disabled = true;
+  micBtn.title = "Voice recognition not supported in this browser.";
+}
+
+  </script>
+</body>
+</html>
